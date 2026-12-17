@@ -24,9 +24,7 @@
 //  - prefers-reduced-motion skips WebGL entirely and goes straight to the
 //    paused fallback
 
-import { BufferGeometry } from "./vendor/three.module.min.js";
-
-function isWebglAvailable() {
+export function isWebglAvailable() {
     try{
         const canvas = document.createElement("canvas");
         return !!(
@@ -84,38 +82,9 @@ function buildLayer(THREE, shapesData, colorHex, depth, frontZ) {
     return group;
 }
 
-function setupScene(THREE, wrap, canvas) {
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-    camera.position.set(0, 0.05, 5.2);
-
-    let renderer;
-    try {
-        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    } catch (err) {
-        wrap.classList.add("hero-badge--fallback");
-        return;
-    }
-
-    // Same adaptive downgrade cosmic-webgl.js already has — starts optimistic
-    // (device pixel ratio, capped at 2x) and self-downgrades at runtime if
-    // measured render time shows the device struggling (see
-    // maybeDowngradeQuality() below), instead of only ever using a fixed cap.
-    let currentPixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-    const MIN_PIXEL_RATIO = 1;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-    const key = new THREE.DirectionalLight(0xfff2cc, 1.1);
-    key.position.set(4, 6, 8);
-    scene.add(key);
-    const rim = new THREE.DirectionalLight(0xb9a6ff, 0.6);
-    rim.position.set(-6, -2, -6);
-    scene.add(rim);
-    const fill = new THREE.PointLight(0xffffff, 0.35);
-    fill.position.set(-4, 3, 6);
-    scene.add(fill);
-
+// The shark itself, centred on its own origin, 2.6 units on the longer side.
+// Also used by solar.js, where it plays the sun.
+export function buildShark(THREE) {
     // Blue base + gold layer stacked on top of it (gold sits proud of blue's
     // front face), each close to half the total thickness so the badge
     // reads as one solid, chunky whole — gold is only ~2px shallower than
@@ -156,6 +125,42 @@ function setupScene(THREE, wrap, canvas) {
     const size = box.getSize(new THREE.Vector3());
     const scaleFactor = 2.6 / Math.max(size.x, size.y);
     root.scale.set(scaleFactor, scaleFactor, scaleFactor);
+    return root;
+}
+
+function setupScene(THREE, wrap, canvas) {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+    camera.position.set(0, 0, 5.2); // dead level, so the shark sits in the middle of the moon
+
+    let renderer;
+    try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    } catch (err) {
+        wrap.classList.add("hero-badge--fallback");
+        return;
+    }
+
+    // Same adaptive downgrade cosmic-webgl.js already has — starts optimistic
+    // (device pixel ratio, capped at 2x) and self-downgrades at runtime if
+    // measured render time shows the device struggling (see
+    // maybeDowngradeQuality() below), instead of only ever using a fixed cap.
+    let currentPixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    const MIN_PIXEL_RATIO = 1;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+    const key = new THREE.DirectionalLight(0xfff2cc, 2.6);
+    key.position.set(4, 6, 8);
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0xc9d8ff, 1.2);
+    rim.position.set(-6, -2, -6);
+    scene.add(rim);
+    const fill = new THREE.PointLight(0xffffff, 0.35);
+    fill.position.set(-4, 3, 6);
+    scene.add(fill);
+
+    const root = buildShark(THREE);
     scene.add(root);
 
     const TARGET_FPS = 30;
@@ -309,4 +314,4 @@ if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initHeroBadge);
 } else {
     initHeroBadge();
-}
+}

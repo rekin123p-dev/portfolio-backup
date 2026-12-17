@@ -244,9 +244,9 @@ function setupBody(THREE, body) {
 
   // Orthographic camera: no perspective foreshortening, so the sphere's
   // silhouette is a perfect, edge-to-edge circle matching the CSS
-  // border-radius circle it sits inside — same conventions as the
-  // photographic discs (sun.png etc.) filling ~99% of their canvas.
-  const camera = new THREE.OrthographicCamera(-1.03, 1.03, 1.03, -1.03, 0.1, 10);
+  // border-radius circle it sits inside. Slightly under 1, so the smooth CSS
+  // circle cuts the edge and no dark ring shows between sphere and glow.
+  const camera = new THREE.OrthographicCamera(-0.995, 0.995, 0.995, -0.995, 0.1, 10);
   camera.position.set(0, 0, 3);
   camera.lookAt(0, 0, 0);
 
@@ -295,7 +295,7 @@ function setupBody(THREE, body) {
   resize();
 
   // Two more things can shift this body's layout AFTER this ran, same
-  // class of bug as each other: web fonts (Orbitron/Inter) finishing to
+  // class of bug as each other: web fonts (Archivo) finishing to
   // load with display=swap, and switching the site's language (Polish
   // text is generally longer than English, and can reflow the page).
   // Either can leave this canvas's size/light direction stale — recompute
@@ -479,4 +479,4 @@ async function initCosmicWebgl() {
   requestAnimationFrame(animate);
 }
 
-initCosmicWebgl();
+initCosmicWebgl();
