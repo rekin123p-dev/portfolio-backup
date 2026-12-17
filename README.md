@@ -56,12 +56,14 @@ js/app.js                    Language switcher, clocks, copy buttons, starfield,
 js/cosmic-webgl.js           3D cosmic background + fallback ladder
 js/shark-logo.js             3D spinning brand logo (Hero) + fallback ladder
 js/shark-logo-shapes.js      Extruded geometry data for the brand logo
+js/solar.js                  Projects as a solar system + the project cards
 js/changelog.js              Release notes page logic
 js/vendor/                   Vendored third-party libraries (Three.js)
 data/i18n/                   Language manifest + per-language dictionaries
 data/changelogs/             Per-project release notes data (JSON)
 data/images/                 Textures, frame sequences, disc fallback images
 data/rates.json              Currency exchange rates snapshot
+fonts/                       Archivo, self-hosted (SIL OFL)
 icons/                       Favicons / touch icons / brand logo source
 ```
  

@@ -5,23 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Credits - Andrzej Kamiński</title>
 
-    <meta name="theme-color" content="#0b0a1e" />
+    <meta name="theme-color" content="#080b16" />
 
     <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="icons/favicon-64.png" sizes="64x64" type="image/png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <link rel="stylesheet" href="css/style.css" />
 </head>
 <body data-lang="en">
 
 <div class="cosmic-bg" aria-hidden="true">
-    <div class="cosmic-nebula"></div>
-    <div class="cosmic-vignette"></div>
     <canvas class="cosmic-stars cosmic-stars--far"></canvas>
     <canvas class="cosmic-stars cosmic-stars-twinkle--far"></canvas>
     <canvas class="cosmic-stars cosmic-stars--mid"></canvas>
@@ -42,7 +38,7 @@
         </ul>
         <div class="lang-switch">
             <button id="langToggle" type="button" aria-haspopup="listbox" aria-expanded="false">
-                <span data-i18n="nav.langLabel">Language:</span>
+                <span class="visually-hidden" data-i18n="nav.langLabel">Language:</span>
                 <span id="langCurrent">EN</span>
                 <svg class="lang-switch__caret" viewBox="0 0 12 8" aria-hidden="true">
                     <path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -55,57 +51,55 @@
 
 <main>
     <section id="credits">
-        <a href="index.html" class="back-link" data-i18n="credits.backLink">← Back to portfolio</a>
+        <a href="index.html" class="back-link" data-i18n="credits.backLink">Back to portfolio</a>
 
-        <span class="section-tag" data-i18n="credits.tag">Credits</span>
-        <h1 data-i18n="credits.heading">Credits &amp; Sources</h1>
-        <p class="lede" data-i18n="credits.lede">This site stands on other people's work too — here's everything it borrows, and who made it.</p>
+        <h1 data-i18n="credits.heading">Credits</h1>
+        <p class="lede" data-i18n="credits.lede">Everything this site borrows, and who made it.</p>
 
-        <div class="skills-grid">
-            <article class="skill-card">
-                <h3 data-i18n="credits.earth.title">Earth Texture</h3>
-                <p data-i18n="credits.earth.desc">NASA public-domain Earth imagery. (The exact source page is lost to time — if you recognize it, let me know!)</p>
+        <div class="rows">
+            <article class="row">
+                <h3 data-i18n="credits.earth.title">Earth texture</h3>
+                <p data-i18n="credits.earth.desc">NASA public-domain Earth imagery. I lost the exact source page, so if you recognize it, let me know.</p>
             </article>
 
-            <article class="skill-card">
-                <h3 data-i18n="credits.moon.title">Moon Texture</h3>
-                <p data-i18n="credits.moon.desc">LRO/LROC Wide Angle Camera (WAC) Global Morphology Mosaic (100 m) — NASA/GSFC/Arizona State University, processed by the USGS Astrogeology Science Center. Public domain.</p>
-                <a href="https://www.usgs.gov/media/images/moon-lro-lroc-wac-global-morphology-mosaic-100-m" target="_blank" rel="noopener" data-i18n="credits.viewSource">View source →</a>
+            <article class="row">
+                <h3 data-i18n="credits.moon.title">Moon texture</h3>
+                <p data-i18n="credits.moon.desc">LRO/LROC Wide Angle Camera (WAC) Global Morphology Mosaic (100 m). NASA/GSFC/Arizona State University, processed by the USGS Astrogeology Science Center. Public domain.</p>
+                <a href="https://www.usgs.gov/media/images/moon-lro-lroc-wac-global-morphology-mosaic-100-m" target="_blank" rel="noopener" data-i18n="credits.viewSource">View source</a>
             </article>
 
-            <article class="skill-card">
-                <h3 data-i18n="credits.sun.title">Sun Texture</h3>
-                <p data-i18n="credits.sun.desc">Composited from NASA solar imagery reference material, with AI assistance.</p>
+            <article class="row">
+                <h3 data-i18n="credits.sun.title">Sun texture</h3>
+                <p data-i18n="credits.sun.desc">Composited with AI from NASA solar imagery reference material.</p>
             </article>
 
-            <article class="skill-card">
+            <article class="row">
+                <h3 data-i18n="credits.planets.title">Other planets</h3>
+                <p data-i18n="credits.planets.desc">Mercury, Venus, Mars, Jupiter, Saturn, Uranus and Neptune aren't photos. Their textures are generated with code, made for this site.</p>
+            </article>
+
+            <article class="row">
                 <h3 data-i18n="credits.threejs.title">Three.js</h3>
-                <p data-i18n="credits.threejs.desc">The 3D library powering the cosmic background — sun, moon, earth, and the WebGL rendering behind them. MIT License.</p>
-                <a href="https://threejs.org/" target="_blank" rel="noopener" data-i18n="credits.viewSource">View Source →</a>
+                <p data-i18n="credits.threejs.desc">The 3D library that renders the sun, moon and earth in WebGL. MIT License.</p>
+                <a href="https://threejs.org/" target="_blank" rel="noopener" data-i18n="credits.viewSource">View source</a>
             </article>
 
-            <article class="skill-card">
-                <h3 data-i18n="credits.orbitron.title">Orbitron</h3>
-                <p data-i18n="credits.orbitron.desc">The display font used for headings across the site. Designed by Matt McInerney, via Google Fonts. SIL Open Font License.</p>
-                <a href="https://fonts.google.com/specimen/Orbitron" target="_blank" rel="noopener" data-i18n="credits.viewSource">View Source →</a>
+            <article class="row">
+                <h3 data-i18n="credits.archivo.title">Archivo</h3>
+                <p data-i18n="credits.archivo.desc">The font used across the site, in headings and text. Designed by Omnibus-Type. SIL Open Font License.</p>
+                <a href="https://github.com/Omnibus-Type/Archivo" target="_blank" rel="noopener" data-i18n="credits.viewSource">View source</a>
             </article>
 
-            <article class="skill-card">
-                <h3 data-i18n="credits.inter.title">Inter</h3>
-                <p data-i18n="credits.inter.desc">The body text font used throughout the site. Designed by Rasmus Andresson, via Google Fonts. SIL Open Font License.</p>
-                <a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener" data-i18n="credits.viewSource">View source →</a>
-            </article>
-
-            <article class="skill-card">
+            <article class="row">
                 <h3 data-i18n="credits.jayden.title">Icons</h3>
-                <p data-i18n="credits.jayden.desc">The site favicon and the icon used in the Digital Business Card were both made by Jayden.</p>
-                <a href="https://discord.com/users/672863453014130715" target="_blank" rel="noopener" data-i18n="credits.jayden.discord">VEX (vexlixo) on Discord&nbsp;→</a>
+                <p data-i18n="credits.jayden.desc">Jayden made the site favicon and the icon on the digital business card.</p>
+                <a href="https://discord.com/users/672863453014130715" target="_blank" rel="noopener" data-i18n="credits.jayden.discord">VEX (vexlixo) on Discord</a>
             </article>
 
-            <article class="skill-card">
-                <h3 data-i18n="credits.ai.title">AI-Assisted Development</h3>
-                <p data-i18n="credits.ai.desc">This whole site — code, structure, and a lot of back-and-forth along the way — was built with the help of Claude (Anthropic). I'm an AI-assisted dev, and it felt right to say so here too.</p>
-                <a href="https://claude.com" target="_blank" rel="noopener" data-i18n="credits.viewSource">View Source →</a>
+            <article class="row">
+                <h3 data-i18n="credits.ai.title">Coding with AI</h3>
+                <p data-i18n="credits.ai.desc">I built this whole site, code and structure, with Claude (Anthropic) and a lot of back-and-forth. I code with AI, so it felt right to say it here too.</p>
+                <a href="https://claude.com" target="_blank" rel="noopener" data-i18n="credits.viewSource">View source</a>
             </article>
         </div>
     </section>
@@ -118,11 +112,9 @@
             <span data-i18n="footer.rights">All rights reserved.</span>
         </p>
         <p>
-            <span class="footer-version">v—</span>
-            ·
+            <span class="footer-version"></span>
             <a href="changelog.html?project=site" data-i18n="footer.siteChangelog">Release notes</a>
-            ·
-            <a href="index.html#contact" data-i18n="footer.reportBug">Found a bug? Report</a>
+            <a href="index.html#contact" data-i18n="footer.reportBug">Report a bug</a>
         </p>
     </div>
 </footer>

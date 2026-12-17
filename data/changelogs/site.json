@@ -3,6 +3,68 @@
     "projectDisplay": { "en": "Portfolio Site", "pl": "Strona portfolio" },
     "versions": [
         {
+            "version": "3.0.0",
+            "date": "2026-12-17",
+            "categories": [
+                {
+                    "name": {
+                        "en": "Projects",
+                        "pl": "Projekty"
+                    },
+                    "changes": {
+                        "en": [
+                            "Projects are now a solar system: eight planets orbit the 3D shark, and each planet is one project.",
+                            "Hovering a planet stops the whole system. Clicking it makes the project card fly out of the planet.",
+                            "A list above the system shows which planet is which project.",
+                            "Mars, Uranus and Neptune hold example projects for now and are labelled as such."
+                        ],
+                        "pl": [
+                            "Projekty są teraz układem słonecznym: osiem planet krąży wokół rekina 3D, a każda planeta to jeden projekt.",
+                            "Najechanie na planetę zatrzymuje cały układ. Po kliknięciu z planety wylatuje karta projektu.",
+                            "Lista nad układem pokazuje, która planeta to który projekt.",
+                            "Mars, Uran i Neptun mają na razie przykładowe projekty i są tak podpisane."
+                        ]
+                    }
+                },
+                {
+                    "name": {
+                        "en": "Design",
+                        "pl": "Wygląd"
+                    },
+                    "changes": {
+                        "en": [
+                            "New look for the whole site, with a new font (Archivo) and a separate color for each section.",
+                            "The shark in the hero is bigger and spins in front of the moon.",
+                            "More planets in the background, and the earth sits higher.",
+                            "The business card and its PNG export match the new look.",
+                            "The menu fits on phone screens again."
+                        ],
+                        "pl": [
+                            "Nowy wygląd całej strony, z nowym fontem (Archivo) i osobnym kolorem dla każdej sekcji.",
+                            "Rekin na górze strony jest większy i kręci się na tle księżyca.",
+                            "Więcej planet w tle, a Ziemia jest wyżej.",
+                            "Wizytówka i jej eksport do PNG pasują do nowego wyglądu.",
+                            "Menu znowu mieści się na ekranie telefonu."
+                        ]
+                    }
+                },
+                {
+                    "name": {
+                        "en": "Texts",
+                        "pl": "Teksty"
+                    },
+                    "changes": {
+                        "en": [
+                            "Shorter, simpler texts in both languages."
+                        ],
+                        "pl": [
+                            "Krótsze i prostsze teksty w obu językach."
+                        ]
+                    }
+                }
+            ]
+        },
+        {
             "version": "2.2.0",
             "date": "2026-11-12",
             "categories": [

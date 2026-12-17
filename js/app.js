@@ -1,4 +1,4 @@
-// Web fonts (Orbitron/Inter, loaded via <link>, non-blocking with
+// Web fonts (Archivo, @font-face in style.css, non-blocking with
 // display=swap) can finish loading AFTER the browser already jumped to a
 // URL's #hash target on page load — the font swap reflows the page,
 // leaving the "landed" scroll position stale relative to where the
@@ -205,12 +205,12 @@ const heroStatusEl = document.getElementById("heroStatus");
 
 const HERO_STATUS_VARIANTS = {
     available: [
-        { key: "hero.status.available.1", fallback: "Awaiting a client" },
-        { key: "hero.status.available.2", fallback: "Currently available" },
+        { key: "hero.status.available.1", fallback: "Waiting for a client" },
+        { key: "hero.status.available.2", fallback: "Available for work" },
     ],
     busy: [
         { key: "hero.status.busy.1", fallback: "Working for {client}" },
-        { key: "hero.status.busy.2", fallback: "Currently building for {client}" },
+        { key: "hero.status.busy.2", fallback: "Building for {client}" },
         { key: "hero.status.busy.3", fallback: "On a project with {client}" },
     ],
 };
@@ -273,7 +273,7 @@ document.querySelectorAll(".copy-btn").forEach((btn) => {
         if (!label) return;
 
         const original = label.textContent;
-        label.textContent = translate("common.copied", "Copied!");
+        label.textContent = translate("common.copied", "Copied");
 
         setTimeout(() => {
             label.textContent = original;
@@ -512,15 +512,17 @@ function applyCurrency(code) {
     priceRangeEls.forEach((el) => {
         const min = Math.round(Number(el.dataset.priceMin) * rate);
         const max = Math.round(Number(el.dataset.priceMax) * rate);
-        el.querySelector(".price-min").textContent = min;
-        el.querySelector(".price-max").textContent = max;
+        // Thousands separator follows the UI language: 12,000 / 12 000
+        const locale = currentLang === "pl" ? "pl-PL" : "en-GB";
+        el.querySelector(".price-min").textContent = min.toLocaleString(locale);
+        el.querySelector(".price-max").textContent = max.toLocaleString(locale);
         el.querySelector(".price-currency").textContent = CURRENCY_SYMBOLS[code] || code;
     });
 }
 
 // Builds the dropdown's option list from CURRENCY_LIST, using the current
-// language's translated currency names — same "code — name" shape as the
-// version switcher's "1.2.1 — 2026-10-23" entries. Rebuilt on every
+// language's translated currency names — same "name (code)" shape as the
+// version switcher's "1.2.1 (2026-10-23)" entries. Rebuilt on every
 // language change (see the languagechange listener below) since the
 // translated names themselves change.
 function buildCurrencyMenu() {
@@ -538,7 +540,7 @@ function buildCurrencyMenu() {
         btn.setAttribute("role", "option");
         btn.dataset.currencyCode = code;
         btn.setAttribute("aria-selected", code === currentCurrency ? "true" : "false");
-        btn.textContent = `${code} — ${name}`;
+        btn.textContent = `${name} (${code})`;
 
         li.appendChild(btn);
         currencyList.appendChild(li);
@@ -564,7 +566,7 @@ function filterCurrencyList(query) {
 
 function updateCurrencySearchPlaceholder() {
     if (!currencySearch || typeof translate !== "function") return;
-    currencySearch.placeholder = translate("pricing.currencySearchPlaceholder", "Search currencies...");
+    currencySearch.placeholder = translate("pricing.currencySearchPlaceholder", "Search currencies");
 }
 
 async function loadPricingRates() {
@@ -623,6 +625,7 @@ document.addEventListener("click", (event) => {
 document.addEventListener("languagechange", () => {
     refreshPricingUpdatedText(); // "minutes ago" text is language-dependent
     buildCurrencyMenu(); // currency names are translated too
+    applyCurrency(currentCurrency); // number formatting is per-language
     updateCurrencySearchPlaceholder();
 });
 
@@ -651,7 +654,7 @@ const STAR_LAYERS = [
     {
         canvas: document.querySelector(".cosmic-stars--far"),
         twinkleCanvas: document.querySelector(".cosmic-stars-twinkle--far"),
-        density: 220, // stars per 1,000,000 px^2 of page area
+        density: 150, // stars per 1,000,000 px^2 of page area
         radius: [0.5, 1.2],
         alpha: [0.25, 0.55],
         twinkleShare: 0.06,
@@ -660,7 +663,7 @@ const STAR_LAYERS = [
     {
         canvas: document.querySelector(".cosmic-stars--mid"),
         twinkleCanvas: document.querySelector(".cosmic-stars-twinkle--mid"),
-        density: 110,
+        density: 70,
         radius: [0.9, 1.8],
         alpha: [0.4, 0.75],
         twinkleShare: 0.12,
@@ -669,8 +672,8 @@ const STAR_LAYERS = [
     {
         canvas: document.querySelector(".cosmic-stars--near"),
         twinkleCanvas: document.querySelector(".cosmic-stars-twinkle--near"),
-        density: 45,
-        radius: [1.3, 2.4],
+        density: 22,
+        radius: [1.1, 1.7],
         alpha: [0.6, 1],
         twinkleShare: 0.2,
         parallaxDamp: 0.15,
@@ -704,6 +707,15 @@ function pageHeight() {
     );
 }
 
+// Stars behind the 1120px text column are dimmed, so they don't fight with
+// the copy. Outside the column (wide screens) they stay at full strength.
+function columnDim(x, cssWidth) {
+    const half = Math.min(cssWidth, 1120) / 2;
+    const beyond = Math.abs(x - cssWidth / 2) - half;
+    if (beyond <= 0) return 0.38;
+    return Math.min(1, 0.38 + (beyond / 80) * 0.62);
+}
+
 function buildStars(layer, cssWidth, pageH) {
     const area = cssWidth * pageH;
     const count = Math.round((area / 1_000_000) * layer.density);
@@ -715,11 +727,14 @@ function buildStars(layer, cssWidth, pageH) {
         const t = Math.pow(Math.random(), 2.2);
         const isTwinkle = Math.random() < layer.twinkleShare;
 
+        const x = Math.random() * cssWidth;
+
         stars.push({
-            x: Math.random() * cssWidth,
+            x,
             y: Math.random() * pageH, // position is Page space, not viewport space
             r: layer.radius[0] + t * (layer.radius[1] - layer.radius[0]),
-            baseAlpha: layer.alpha[0] + t * (layer.alpha[1] - layer.alpha[0]),
+            baseAlpha:
+                (layer.alpha[0] + t * (layer.alpha[1] - layer.alpha[0])) * columnDim(x, cssWidth),
             color: pickStarColor(),
             twinkle: isTwinkle,
             phase: Math.random() * Math.PI * 2,
@@ -751,17 +766,8 @@ function drawStars(ctx, cssWidth, cssHeight, stars, now, yOffset) {
         alpha = Math.max(0, Math.min(1, alpha));
 
         ctx.beginPath();
-        if (star.r > 1.5) {
-            // brighter/nearer stars get a soft glow instead of a hard dot
-            const glow = ctx.createRadialGradient(star.x, y, 0, star.x, y, star.r * 3);
-            glow.addColorStop(0, `rgba(${star.color}, ${alpha})`);
-            glow.addColorStop(1, `rgba(${star.color}, 0)`);
-            ctx.fillStyle = glow;
-            ctx.arc(star.x, y, star.r * 3, 0, Math.PI * 2);
-        } else {
-            ctx.fillStyle = `rgba(${star.color}, ${alpha})`;
-            ctx.arc(star.x, y, star.r, 0, Math.PI * 2);
-        }
+        ctx.fillStyle = `rgba(${star.color}, ${alpha})`;
+        ctx.arc(star.x, y, star.r, 0, Math.PI * 2);
         ctx.fill();
     }
 }
@@ -881,7 +887,6 @@ if (STAR_LAYERS.some((layer) => layer.canvas)) {
 
 const cardModal = document.getElementById("cardModal");
 const bizCard = document.getElementById("bizCard");
-const showCardBtn = document.getElementById("showCardBtn");
 const downloadCardBtn = document.getElementById("downloadCardBtn");
 
 // Longest per-piece transition-delay (0.6s, on .biz-card__tags in style.css)
@@ -891,9 +896,13 @@ const downloadCardBtn = document.getElementById("downloadCardBtn");
 // transitionend so it doesn't depend on which piece happens to finish last.
 const CARD_ASSEMBLY_DONE_MS = 600 + 700 + 100;
 
-function openCardModal() {
+let cardOpener = null; // focus goes back here when the modal closes
+
+function openCardModal(event) {
     if (!cardModal || !bizCard) return;
+    cardOpener = event?.currentTarget || null;
     cardModal.hidden = false;
+    cardModal.querySelector(".card-modal__close")?.focus();
     bizCard.classList.remove("is-assembling");
     downloadCardBtn?.classList.remove("visible");
 
@@ -917,9 +926,16 @@ function closeCardModal() {
     cardModal.hidden = true;
     bizCard?.classList.remove("is-assembling");
     downloadCardBtn?.classList.remove("visible");
+    // Opened from a project card that has closed since? Go back to its planet.
+    const planet = document.querySelector(`.planet[aria-controls="${cardOpener?.closest(".project")?.id}"]`);
+    (planet || cardOpener)?.focus({ preventScroll: true });
+    cardOpener = null;
 }
 
-showCardBtn?.addEventListener("click", openCardModal);
+// Two triggers: the project tile and the button in Contact
+document.querySelectorAll("[data-open-card]").forEach((btn) => {
+    btn.addEventListener("click", openCardModal);
+});
 cardModal?.querySelectorAll("[data-card-close]").forEach((el) => {
     el.addEventListener("click", closeCardModal);
 });
@@ -960,27 +976,29 @@ async function renderCardToCanvas() {
     const ctx = canvas.getContext("2d");
 
     // Same reasoning as the fonts.ready hooks elsewhere: draw text only
-    // once the real webfonts are ready, or Orbitron/Inter would silently
+    // once the real webfonts are ready, or Archivo would silently
     // fall back to a system font in the exported image.
     if (document.fonts && document.fonts.ready) {
         await document.fonts.ready;
     }
 
-    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    grad.addColorStop(0, "#2c1f5c");
-    grad.addColorStop(1, "#0b0a1e");
-    ctx.fillStyle = grad;
-    roundRectPath(ctx, 0, 0, canvas.width, canvas.height, 28);
-    ctx.fill();
-
-    ctx.strokeStyle = "rgba(232, 182, 76, 0.45)";
-    ctx.lineWidth = 3;
-    roundRectPath(ctx, 4, 4, canvas.width - 8, canvas.height - 8, 24);
-    ctx.stroke();
+    // Flat navy + gold edge, same look as .biz-card in style.css
+    roundRectPath(ctx, 0, 0, canvas.width, canvas.height, 20);
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = "#12225c";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#f3cb34";
+    ctx.fillRect(0, canvas.height - 14, canvas.width, 14);
+    ctx.restore();
 
     try {
         const logo = await loadImage("icons/icon-512.png");
-        ctx.drawImage(logo, 48, 48, 110, 110);
+        ctx.save();
+        roundRectPath(ctx, 48, 48, 120, 120, 14);
+        ctx.clip();
+        ctx.drawImage(logo, 48, 48, 120, 120);
+        ctx.restore();
     } catch (err) {
         console.warn("Business card: logo failed to load, skipping it in the PNG:", err);
     }
@@ -989,45 +1007,35 @@ async function renderCardToCanvas() {
     const handle = bizCard.querySelector(".biz-card__handle")?.textContent || "";
 
     ctx.textAlign = "right";
-    ctx.fillStyle = "#f6d383";
-    ctx.font = "700 46px Orbitron, sans-serif";
+    ctx.fillStyle = "#f3cb34";
+    ctx.font = "800 expanded 46px Archivo, sans-serif";
     ctx.fillText(fullName, canvas.width - 48, 100);
 
-    ctx.fillStyle = "#c9c3e0";
-    ctx.font = "400 26px Inter, sans-serif";
-    ctx.fillText(handle, canvas.width - 48, 136);
+    ctx.fillStyle = "#dfe5f5";
+    ctx.font = "400 28px Archivo, sans-serif";
+    ctx.fillText(handle, canvas.width - 48, 142);
 
     const contactLines = Array.from(bizCard.querySelectorAll(".biz-card__contact span")).map(
         (el) => el.textContent
     );
     ctx.textAlign = "left";
-    ctx.font = "400 26px Inter, sans-serif";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "500 28px Archivo, sans-serif";
     contactLines.forEach((line, i) => {
-        ctx.fillText(line, 48, 360 + i * 36);
+        ctx.fillText(line, 48, 350 + i * 40);
     });
 
     const tags = Array.from(bizCard.querySelectorAll(".biz-card__tags li")).map(
         (el) => el.textContent
     );
+    ctx.fillStyle = "#b9c4e6";
+    ctx.font = "400 22px Archivo, sans-serif";
     let tagX = 48;
-    const tagY = canvas.height - 56;
-    ctx.font = "600 20px Inter, sans-serif";
     tags.forEach((tag) => {
-        const textWidth = ctx.measureText(tag).width;
-        const padX = 16;
-        const pillW = textWidth + padX * 2;
-        ctx.fillStyle = "rgba(232, 182, 76, 0.12)";
-        ctx.strokeStyle = "rgba(232, 182, 76, 0.45)";
-        ctx.lineWidth = 1.5;
-        roundRectPath(ctx, tagX, tagY - 26, pillW, 40, 20);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = "#e8b64c";
-        ctx.textAlign = "left";
-        ctx.fillText(tag, tagX + padX, tagY);
-        tagX += pillW + 12;
+        ctx.fillText(tag, tagX, canvas.height - 52);
+        tagX += ctx.measureText(tag).width + 32;
     });
-    
+
     return canvas;
 }
 
@@ -1114,4 +1122,116 @@ updateFooterVersion();
     } else {
         window.addEventListener('resize', setHeaderHeightVar);
     }
+})();
+
+// Header: the shark swims along the bottom edge as the page scrolls, and the
+// link of the section you're in gets marked.
+(function () {
+    const swim = document.getElementById("swim");
+    if (!swim) return;
+
+    const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+    const targets = links.map((a) => document.querySelector(a.getAttribute("href")));
+    let queued = false;
+
+    function update() {
+        queued = false;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+        swim.style.setProperty("--p", progress.toFixed(4));
+
+        const line = window.innerHeight * 0.4;
+        let active = -1;
+        targets.forEach((el, i) => {
+            if (el && el.getBoundingClientRect().top <= line) active = i;
+        });
+        if (progress > 0.995) active = links.length - 1;
+        links.forEach((a, i) => {
+            if (i === active) a.setAttribute("aria-current", "true");
+            else a.removeAttribute("aria-current");
+        });
+    }
+
+    function queue() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    update();
+})();
+
+// Project previews: a clock bouncing around a small screen, DVD-logo style.
+// Runs only while the preview is on screen; with prefers-reduced-motion the
+// clock just stays in the middle.
+(function () {
+    const screens = document.querySelectorAll("[data-bounce]");
+    if (!screens.length) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const COLORS = ["#f3cb34", "#63b0ea", "#ff9b45", "#8fc46a", "#eef0f5"];
+
+    screens.forEach((screen, n) => {
+        const clock = screen.querySelector(".screen__clock");
+        if (!clock) return;
+
+        const tick = () => {
+            clock.textContent = new Intl.DateTimeFormat("en-GB", {
+                hour: "2-digit",
+                minute: "2-digit",
+            }).format(new Date());
+        };
+        tick();
+        setInterval(tick, 1000);
+
+        if (reduced) return;
+
+        let x = 12 + n * 30;
+        let y = 10 + n * 40;
+        let vx = 42; // px per second
+        let vy = 31;
+        let color = 0;
+        let last = 0;
+        let raf = null;
+
+        function frame(now) {
+            raf = requestAnimationFrame(frame);
+            const dt = Math.min(0.05, (now - last) / 1000);
+            last = now;
+            const maxX = screen.clientWidth - clock.offsetWidth;
+            const maxY = screen.clientHeight - clock.offsetHeight;
+            x += vx * dt;
+            y += vy * dt;
+            let hit = false;
+            if (x <= 0 || x >= maxX) {
+                vx = x <= 0 ? Math.abs(vx) : -Math.abs(vx);
+                x = Math.max(0, Math.min(maxX, x));
+                hit = true;
+            }
+            if (y <= 0 || y >= maxY) {
+                vy = y <= 0 ? Math.abs(vy) : -Math.abs(vy);
+                y = Math.max(0, Math.min(maxY, y));
+                hit = true;
+            }
+            if (hit) {
+                color = (color + 1) % COLORS.length;
+                clock.style.color = COLORS[color];
+            }
+            clock.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        screen.classList.add("is-live");
+        new IntersectionObserver((entries) => {
+            const visible = entries[entries.length - 1].isIntersecting;
+            if (visible && raf === null) {
+                last = performance.now();
+                raf = requestAnimationFrame(frame);
+            } else if (!visible && raf !== null) {
+                cancelAnimationFrame(raf);
+                raf = null;
+            }
+        }).observe(screen);
+    });
 })();

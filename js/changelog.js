@@ -53,7 +53,7 @@ function updateProjectName() {
     const projectTitle = projectTitleFor(changelogData, lang);
 
     if (projectNameEl) projectNameEl.textContent = projectTitle;
-    document.title = `${projectTitle} Release Notes - Andrzej Kamiński`;
+    document.title = `${projectTitle} release notes - Andrzej Kamiński`;
 }
 
 document.addEventListener("languagechange", updateProjectName);
@@ -183,7 +183,7 @@ function buildVersionMenu() {
         btn.setAttribute("role", "option");
         btn.dataset.versionIndex = String(index);
         btn.textContent = version.date && version.date !== "YYYY-MM-DD"
-            ? `${version.version} — ${version.date}`
+            ? `${version.version} (${version.date})`
             : version.version;
         
         li.appendChild(btn);
@@ -243,7 +243,7 @@ async function loadChangelog() {
 // the language switcher in app.js, plus a live search filter thrown in.
 function updateVersionSearchPlaceholder() {
     if (!versionSearch || typeof translate !== "function") return;
-    versionSearch.placeholder = translate("changelog.versionSearchPlaceholder", "Search versions...");
+    versionSearch.placeholder = translate("changelog.versionSearchPlaceholder", "Search versions");
 }
 
 document.addEventListener("languagechange", updateVersionSearchPlaceholder);
