@@ -3,25 +3,21 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Release Notes - Andrzej Kamiński</title>
+    <title>Release notes - Andrzej Kamiński</title>
 
-    <meta name="theme-color" content="#0b0a1e" />
+    <meta name="theme-color" content="#080b16" />
 
     <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="icons/favicon-64.png" sizes="64x64" type="image/png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
     
     <link rel="stylesheet" href="css/style.css" />
 </head>
 <body data-lang="en">
 
 <div class="cosmic-bg" aria-hidden="true">
-    <div class="cosmic-nebula"></div>
-    <div class="cosmic-vignette"></div>
     <canvas class="cosmic-stars cosmic-stars--far"></canvas>
     <canvas class="cosmic-stars cosmic-stars-twinkle--far"></canvas>
     <canvas class="cosmic-stars cosmic-stars--mid"></canvas>
@@ -42,7 +38,7 @@
         </ul>
         <div class="lang-switch">
             <button id="langToggle" type="button" aria-haspopup="listbox" aria-expanded="false">
-                <span data-i18n="nav.langLabel">Language:</span>
+                <span class="visually-hidden" data-i18n="nav.langLabel">Language:</span>
                 <span id="langCurrent">EN</span>
                 <svg class="lang-switch__caret" viewBox="0 0 12 8" aria-hidden="true">
                     <path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -55,15 +51,14 @@
 
 <main>
     <section id="changelog">
-        <a href="index.html#projects" class="back-link" data-i18n="changelog.backLink">← Back to projects</a>
+        <a href="index.html#projects" class="back-link" data-i18n="changelog.backLink">Back to projects</a>
 
-        <span class="section-tag" data-i18n="changelog.tag">Release Notes</span>
-        <h1><span data-i18n="changelog.heading">Release Notes — </span><span id="projectName">_</span></h1>
+        <h1><span data-i18n="changelog.heading">Release notes: </span><span id="projectName"></span></h1>
 
         <div class="version-switch">
             <button id="versionToggle" type="button" aria-haspopup="listbox" aria-expanded="false">
                 <span data-i18n="changelog.versionLabel">Version:</span>
-                <span id="versionCurrent">—</span>
+                <span id="versionCurrent"></span>
                 <svg class="version-switch__caret" viewBox="0 0 12 8" aria-hidden="true">
                     <path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
@@ -75,7 +70,7 @@
             </div>
         </div>
 
-        <div id="changelogList" class="changelog-list"></div>
+        <div id="changelogList"></div>
 
         <p id="changelogEmpty" class="changelog-note" hidden data-i18n="changelog.empty">No release notes yet.</p>
 
@@ -90,11 +85,9 @@
             <span data-i18n="footer.rights">All rights reserved.</span>
         </p>
         <p>
-            <span class="footer-version">v—</span>
-            ·
+            <span class="footer-version"></span>
             <a href="credits.html" data-i18n="footer.credits">Credits</a>
-            ·
-            <a href="index.html#contact" data-i18n="footer.reportBug">Found a bug? Report</a>
+            <a href="index.html#contact" data-i18n="footer.reportBug">Report a bug</a>
         </p>
     </div>
 </footer>

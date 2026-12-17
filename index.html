@@ -5,23 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Portfolio - Andrzej Kamiński</title>
 
-    <meta name="description" content="Andrzej Kamiński (rekin123p) — AI-assisted developer crafting games, tools, and custom animations. See projects, pricing, and get in touch." />
+    <meta name="description" content="Andrzej Kamiński (rekin123p) codes with AI and makes games, tools and custom animations. Projects, pricing and contact." />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="rekin123p" />
     <meta property="og:title" content="Portfolio - Andrzej Kamiński" />
-    <meta property="og:description" content="Andrzej Kamiński (rekin123p) — AI-assisted developer crafting games, tools, and custom animations. See projects, pricing, and get in touch." />
+    <meta property="og:description" content="Andrzej Kamiński (rekin123p) codes with AI and makes games, tools and custom animations. Projects, pricing and contact." />
     <meta property="og:url" content="https://rek123p.github.io/portfolio/" />
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Portfolio - Andrzej Kamiński" />
-    <meta name="twitter:description" content="Andrzej Kamiński (rekin123p) — AI-assisted developer crafting games, tools, and custom animations. See projects, pricing, and get in touch." />
+    <meta name="twitter:description" content="Andrzej Kamiński (rekin123p) codes with AI and makes games, tools and custom animations. Projects, pricing and contact." />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
 
-    <meta name="theme-color" content="#0b0a1e" />
+    <meta name="theme-color" content="#080b16" />
 
     <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="icons/favicon-64.png" sizes="64x64" type="image/png" />
@@ -32,8 +30,6 @@
 <body data-lang="en">
 
 <div class="cosmic-bg" aria-hidden="true">
-    <div class="cosmic-nebula"></div>
-    <div class="cosmic-vignette"></div>
     <canvas class="cosmic-stars cosmic-stars--far"></canvas>
     <canvas class="cosmic-stars cosmic-stars-twinkle--far"></canvas>
     <canvas class="cosmic-stars cosmic-stars--mid"></canvas>
@@ -41,7 +37,6 @@
     <canvas class="cosmic-stars cosmic-stars--near"></canvas>
     <canvas class="cosmic-stars cosmic-stars-twinkle--near"></canvas>
     <div class="cosmic-sun"><div class="cosmic-sun__disc"></div><canvas class="cosmic-sun__webgl"></canvas></div>
-    <div class="cosmic-moon"><div class="cosmic-moon__disc"></div><canvas class="cosmic-moon__webgl"></canvas></div>
     <div class="cosmic-earth"><div class="cosmic-earth__disc"></div><canvas class="cosmic-earth__webgl"></canvas></div>
 </div>
 
@@ -57,7 +52,7 @@
         </ul>
         <div class="lang-switch">
             <button id="langToggle" type="button" aria-haspopup="listbox" aria-expanded="false">
-                <span data-i18n="nav.langLabel">Language:</span>
+                <span class="visually-hidden" data-i18n="nav.langLabel">Language:</span>
                 <span id="langCurrent">EN</span>
                 <svg class="lang-switch__caret" viewBox="0 0 12 8" aria-hidden="true">
                     <path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -66,220 +61,323 @@
             <ul id="langMenu" class="lang-switch__menu" role="listbox" hidden></ul>
         </div>
     </nav>
+    <div class="swim" id="swim" aria-hidden="true"><img src="icons/brand-logo.png" alt="" /></div>
 </header>
 
 <main>
 
     <section id="hero">
-        <div class="hero-badge" aria-hidden="true">
-            <canvas class="hero-badge__webgl"></canvas>
-            <img class="hero-badge__fallback" src="icons/brand-logo.png" alt="" />
-        </div>
+        <div class="hero-grid">
+            <div>
+                <h1>[-Bravo-]</h1>
+                <p class="hero-sub" data-i18n="hero.subtitle">Andrew, online as rekin123p. Programmer, I make games and tools.</p>
+                <p class="lede" data-i18n="hero.lede">I code with AI in nearly any language, so I get from an idea to a working prototype quickly, whether it's a game or a practical tool. Now and then I also try graphic design and photography.</p>
 
-        <span class="eyebrow" id="heroStatus" data-status="available" data-client="" data-client-url=""></span>
-
-        <h1>
-            [-Bravo-]
-            <small data-i18n="hero.subtitle">Andrew "rekin123p" — programmer, game &amp; tools developer</small>
-        </h1>
-
-        <p class="lede" data-i18n="hero.lede">I code with AI assistance in nearly any language — that lets me move quickly from an idea to a working prototype, whether it's a game or a practical tool. Every now and then I also try my hand at graphic design and photography.</p>
-
-        <blockquote class="quote-card">
-            "When in a jam, don't stall, for assistance, dial Bravo's call."
-        </blockquote>
-
-        <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects"> See projects</a>
-            <a href="#contact" class="btn btn-ghost" data-i18n="hero.ctaContact">Contact</a>
-        </div>
-    </section>
-
-    <section id="about">
-        <h2 data-i18n="about.heading">About me</h2>
-
-        <p data-i18n="about.p1">Hi! I'm Andrzej Kamiński — online known as <strong>rekin123p</strong>, <strong>rek123p</strong> or <strong>[-Bravo-]</strong>. I code with AI assistance, which lets me move freely between languages and technologies instead of sticking to one stack. What I enjoy most is building <strong>games</strong> and <strong>tools/apps</strong> that make life a little easier.</p>
-
-        <p data-i18n="about.p2">Outside of code, I also dabble in <strong>graphic design</strong> — this site's visual theme is a good example of that.</p>
-
-        <ul class="stat-row">
-            <li class="stat-chip" data-i18n="about.roleChip">Role: Programmer</li>
-            <li class="stat-chip" data-i18n="about.workflowChip">Workflow: AI-assisted dev</li>
-            <li class="stat-chip">
-                <span data-i18n="about.myTimeLabel">My time:</span>
-                <span id="myTime">—</span>
-            </li>
-            <li class="stat-chip">
-                <span data-i18n="about.yourTimeLabel">Your time:</span>
-                <span id="yourTime">—</span>
-            </li>
-        </ul>
-    </section>
-
-    <section id="skills">
-        <h2 data-i18n="skills.heading">Skills</h2>
-
-        <div class="skills-grid">
-            <article class="skill-card">
-                <h3 data-i18n="skills.ai.title">AI-Assisted Development</h3>
-                <p data-i18n="skills.ai.desc">I write code with AI assistance in virtually any language — from quick scripts to full applications, picking up new stacks on the fly.</p>
-            </article>
-
-            <article class="skill-card">
-                <h3 data-i18n="skills.design.title">Design</h3>
-                <p data-i18n="skills.design.desc">From time to time I design the visual side of my projects.</p>
-            </article>
-
-            <article class="skill-card">
-                <h3 data-i18n="skills.tools.title">Tools &amp; Apps</h3>
-                <p data-i18n="skills.tools.desc">Practical tools that streamline everyday tasks.</p>
-            </article>
-
-            <article class="skill-card">
-                <h3 data-i18n="skills.games.title">Games</h3>
-                <p data-i18n="skills.games.desc">Building games — mechanics, prototypes, ideas turned into playable demos. <em>Engine: Unity (C#)</em></p>
-            </article>
-        </div>
-    </section>
-
-    <section id="projects">
-        <h2 data-i18n="projects.heading">Projects</h2>
-
-        <div class="projects-grid">
-            <article class="project-card">
-                <h3>Virtual Hell</h3>
-                <p data-i18n="projects.virtualHell.desc">A first-person action game I'm building together with my friend Krzychu, as part of Virtual Hell Studios.</p>
-                <p class="credit" data-i18n="projects.virtualHell.credit">Made together with <a href="https://trocheowojtku.rf.gd/" target="_blank" rel="noopener">Krzychu</a> — <a href="https://github.com/Virtual-Hell-Studios" target="_blank" rel="noopener">Virtual Hell Studios</a> on GitHub.</p>
-                <ul class="tag-row">
-                    <li class="tag" data-i18n="projects.virtualHell.tagGame">Game</li>
-                    <li class="tag">Unity</li>
-                    <li class="tag">C#</li>
-                    <li class="tag" data-i18n="projects.virtualHell.tagStatus">In Development</li>
-                </ul>
-            </article>
-
-            <article class="project-card">
-                <h3 data-i18n="projects.bizCard.title">Digital Business Card</h3>
-                <p data-i18n="projects.bizCard.desc">An animated, canvas-rendered business card built right into this site — head to Contact to watch it assemble itself, then download it as a PNG.</p>
-                <p class="credit" data-i18n="projects.bizCard.credit">Designed and built entirely by me — the assembly animation, the canvas renderer, and the PNG export.</p>
-                <ul class="tag-row">
-                    <li class="tag">Canvas API</li>
-                    <li class="tag">Vanilla JS</li>
-                    <li class="tag" data-i18n="projects.bizCard.tagSelf">Self-built</li>
-                </ul>
-                <div class="project-card__ctas">
-                    <a href="#contact" class="project-card__cta" data-i18n="projects.bizCard.cta">Try it in Contact ↓</a>
-                    <a href="#pricing-bizcard" class="project-card__cta project-card__cta--pricing" data-i18n="projects.pricingCta">See pricing →</a>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">See projects</a>
+                    <a href="#contact" class="btn btn-ghost" data-i18n="hero.ctaContact">Contact</a>
+                    <span class="hero-status" id="heroStatus" data-status="available" data-client="" data-client-url=""></span>
                 </div>
-            </article>
+            </div>
 
-            <article class="project-card">
-                <h3 data-i18n="projects.logoSpinner.title">3D Logo Spinner</h3>
-                <p data-i18n="projects.logoSpinner.desc">A technique for turning any flat logo into a real, rotating 3D solid — not a video, not a GIF, an actual extruded shape rendered live in Three.js. The badge spinning at the top of this page is a live example of it in action.</p>
-                <p class="credit" data-i18n="projects.logoSpinner.credit">Built entirely by me — the vectorization pipeline, the Three.js extrusion, the whole thing.</p>
-                <ul class="tag-row">
-                    <li class="tag">Three.js</li>
-                    <li class="tag">WebGL</li>
-                    <li class="tag" data-i18n="projects.logoSpinner.tagSelf">Self-built</li>
-                </ul>
-                <div class="project-card__ctas">
-                    <a href="#hero" class="project-card__cta" data-i18n="projects.logoSpinner.cta">↑ See it in the Hero above</a>
-                    <a href="#pricing-logo" class="project-card__cta project-card__cta--pricing" data-i18n="projects.pricingCta">See pricing →</a>
+            <!-- The moon lives here (not in .cosmic-bg) so the shark always sits in front of it, at any width -->
+            <div class="hero-stage" aria-hidden="true">
+                <div class="cosmic-moon"><div class="cosmic-moon__disc"></div><canvas class="cosmic-moon__webgl"></canvas></div>
+                <div class="hero-badge">
+                    <canvas class="hero-badge__webgl"></canvas>
+                    <img class="hero-badge__fallback" src="icons/brand-logo.png" alt="" />
                 </div>
-            </article>
-
-            <article class="project-card">
-                <h3 data-i18n="projects.screensaver.title">Screensaver</h3>
-                <p data-i18n="projects.screensaver.desc">I build custom Windows screensavers — real, installable .scr files with live, animated 3D content instead of a static video loop. This one's a free, complete example: a 3D digital clock (Three.js) that bounces around the screen DVD-logo style, with a hidden author signature revealing itself in the corners. Fully open source — grab it, install it, see exactly how it's built.</p>
-                <p class="credit" data-i18n="projects.screensaver.credit">Built entirely by me — the WinForms/WebView2 shell, the Three.js clock, all of it.</p>
-                <ul class="tag-row">
-                    <li class="tag">C#</li>
-                    <li class="tag">WinForms</li>
-                    <li class="tag">WebView2</li>
-                    <li class="tag">Three.js</li>
-                    <li class="tag" data-i18n="projects.screensaver.tagOpenSource">Open Source</li>
-                </ul>
-                <div class="project-card__ctas">
-                    <a href="https://github.com/rek123p/Screensaver-Time-edition---stock" target="_blank" class="project-card__cta" data-i18n="projects.screensaver.cta"> Get your Screensaver: Time Edition for free ↗</a>
-                    <a href="#pricing-screensaver" class="project-card__cta project-card__cta--pricing" data-i18n="projects.pricingCta">See pricing →</a>
-                </div>
-            </article>
-
-            <article class="project-card">
-                <h3 data-i18n="projects.wallpaper.title">Wallpaper</h3>
-                <p data-i18n="projects.wallpaper.desc">I build custom Android live wallpapers — real, installable ones with genuinely animated content, not a static image. This one's a free, complete example: a digital clock (native Kotlin, Canvas 2D) that bounces around the screen DVD-logo style, with a hidden author signature revealing itself in the corners. Fully open source — grab it, install it, see exactly how it's built.</p>
-                <p class="credit" data-i18n="projects.wallpaper.credit">Built entirely by me — the native Android wallpaper service, the settings screen, all of it.</p>
-                <ul class="tag-row">
-                    <li class="tag">Kotlin</li>
-                    <li class="tag">Android</li>
-                    <li class="tag">Canvas 2D</li>
-                    <li class="tag" data-i18n="projects.wallpaper.tagOpenSource">Open Source</li>
-                </ul>
-                <div class="project-card__ctas">
-                    <a href="https://github.com/rek123p/Wallpaper-Time-Edition---stock" target="_blank" rel="noopener" class="project-card__cta" data-i18n="projects.wallpaper.cta">Get your Wallpaper: Time Edition for free ↗</a>
-                    <a href="#pricing-wallpaper" class="project-card__cta project-card__cta--pricing" data-i18n="projects.pricingCta">See pricing →</a>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <section id="pricing">
-        <h2 data-i18n="pricing.heading">Pricing</h2>
-        <p class="lede" data-i18n="pricing.lede">Ballpark ranges for custom work — pick a currency to see them converted live.</p>
-        <p class="pricing-motto" data-i18n="pricing.motto">Priced for people, not for profit.</p>
-
-        <div class="currency-switch">
-            <button id="currencyToggle" type="button" aria-haspopup="listbox" aria-expanded="false">
-                <span data-i18n="pricing.currencyLabel">Currency:</span>
-                <span id="currencyCurrent">PLN</span>
-                <svg class="currency-switch__caret" viewBox="0 0 12 8" aria-hidden="true">
-                    <path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-            </button>
-            <div id="currencyMenu" class="currency-switch__menu" hidden>
-                <input id="currencySearch" type="text" class="currency-switch__search" autocomplete="off" />
-                <ul id="currencyList" class="currency-switch__list" role="listbox"></ul>
-                <p id="currencySearchEmpty" class="currency-switch__empty" hidden data-i18n="pricing.currencySearchEmpty">No currencies match.</p>
             </div>
         </div>
 
-        <div class="pricing-grid">
-            <article class="pricing-card" id="pricing-logo">
-                <h3 data-i18n="pricing.logo.title">Animated Logo</h3>
-                <p class="pricing-card__range" data-price-min="200" data-price-max="600">
-                    <span class="price-min">200</span>-<span class="price-max">600</span> <span class="price-currency">zł</span>
-                </p>
-                <p data-i18n="pricing.logo.desc">A short custom animation of your logo — spin, reveal, loop, whatever fits.</p>
+        <blockquote class="motto">"When in a jam, don't stall, for assistance, dial Bravo's call."</blockquote>
+    </section>
+
+    <section id="about" class="tone-sun">
+        <img class="bg-planet bg-planet--mars" src="data/images/planets/mars.webp" alt="" loading="lazy" aria-hidden="true" />
+        <img class="bg-planet bg-planet--venus" src="data/images/planets/venus.webp" alt="" loading="lazy" aria-hidden="true" />
+        <h2 data-i18n="about.heading">About me</h2>
+
+        <div class="about-grid">
+            <div class="about-copy">
+                <p class="about-lead" data-i18n="about.p1">Hi, I'm Andrzej Kamiński. I code with AI, so I can move between languages and technologies instead of sticking to one stack.</p>
+                <p data-i18n="about.p2">Most of all I like building <strong>games</strong>, plus <strong>tools and apps</strong> that make life a little easier. Outside of code I dabble in <strong>graphic design</strong>. The look of this site is one example.</p>
+            </div>
+
+            <dl class="facts">
+                <div><dt data-i18n="about.onlineLabel">Online</dt><dd>rekin123p, rek123p, <span class="nowrap">[-Bravo-]</span></dd></div>
+                <div><dt data-i18n="about.roleLabel">Role</dt><dd data-i18n="about.role">Programmer</dd></div>
+                <div><dt data-i18n="about.workflowLabel">Workflow</dt><dd data-i18n="about.workflow">Coding with AI</dd></div>
+                <div><dt data-i18n="about.myTimeLabel">My time</dt><dd id="myTime">—</dd></div>
+                <div><dt data-i18n="about.yourTimeLabel">Your time</dt><dd id="yourTime">—</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <section id="skills" class="tone-moon">
+        <img class="bg-planet bg-planet--saturn" src="data/images/planets/saturn.webp" alt="" loading="lazy" aria-hidden="true" />
+        <img class="bg-planet bg-planet--mercury" src="data/images/planets/mercury.webp" alt="" loading="lazy" aria-hidden="true" />
+        <h2 data-i18n="skills.heading">Skills</h2>
+
+        <div class="rows">
+            <article class="row">
+                <h3 data-i18n="skills.ai.title">Coding with AI</h3>
+                <p data-i18n="skills.ai.desc">Virtually any language, from quick scripts to full applications. I pick up new stacks as I go.</p>
             </article>
 
-            <article class="pricing-card" id="pricing-screensaver">
+            <article class="row">
+                <h3 data-i18n="skills.games.title">Games</h3>
+                <p data-i18n="skills.games.desc">Mechanics, prototypes and ideas turned into playable demos. Engine: Unity (C#).</p>
+            </article>
+
+            <article class="row">
+                <h3 data-i18n="skills.tools.title">Tools and apps</h3>
+                <p data-i18n="skills.tools.desc">Practical ones that speed up everyday tasks.</p>
+            </article>
+
+            <article class="row">
+                <h3 data-i18n="skills.design.title">Design</h3>
+                <p data-i18n="skills.design.desc">From time to time I design the visual side of my projects.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="projects" class="tone-gold">
+        <div class="projects-head">
+            <h2 data-i18n="projects.heading">Projects</h2>
+            <p class="projects-pitch"><span data-i18n="projects.pitch">Every planet is a project.</span> <strong data-i18n="projects.pitchCta">Click one to see the details.</strong></p>
+        </div>
+
+        <div class="solar">
+            <!-- Which planet is which project. Hovering or clicking here does the same as on the planet itself. -->
+            <ul class="planet-keys">
+                <li><button type="button" class="planet-key planet--mercury" data-key="mercury" aria-haspopup="dialog"><img src="data/images/planets/mercury.webp" alt="" /><span><b data-i18n="projects.bizCard.title">Digital business card</b></span></button></li>
+                <li><button type="button" class="planet-key planet--venus" data-key="venus" aria-haspopup="dialog"><img src="data/images/planets/venus.webp" alt="" /><span><b>Virtual Hell</b></span></button></li>
+                <li><button type="button" class="planet-key planet--earth" data-key="earth" aria-haspopup="dialog"><img src="data/images/planets/earth.webp" alt="" /><span><b data-i18n="projects.wallpaper.title">Wallpaper</b></span></button></li>
+                <li><button type="button" class="planet-key planet--mars" data-key="mars" aria-haspopup="dialog"><img src="data/images/planets/mars.webp" alt="" /><span><b data-i18n="projects.rover.title">Rover</b><small data-i18n="projects.exampleStatus">Example</small></span></button></li>
+                <li><button type="button" class="planet-key planet--jupiter" data-key="jupiter" aria-haspopup="dialog"><img src="data/images/planets/jupiter.webp" alt="" /><span><b data-i18n="projects.screensaver.title">Screensaver</b></span></button></li>
+                <li><button type="button" class="planet-key planet--saturn" data-key="saturn" aria-haspopup="dialog"><img src="data/images/planets/saturn.webp" alt="" /><span><b data-i18n="projects.logoSpinner.title">3D logo spinner</b></span></button></li>
+                <li><button type="button" class="planet-key planet--uranus" data-key="uranus" aria-haspopup="dialog"><img src="data/images/planets/uranus.webp" alt="" /><span><b data-i18n="projects.folders.title">Folder cleaner</b><small data-i18n="projects.exampleStatus">Example</small></span></button></li>
+                <li><button type="button" class="planet-key planet--neptune" data-key="neptune" aria-haspopup="dialog"><img src="data/images/planets/neptune.webp" alt="" /><span><b data-i18n="projects.overlay.title">Stream overlay</b><small data-i18n="projects.exampleStatus">Example</small></span></button></li>
+            </ul>
+
+            <div class="system" id="system">
+                <canvas class="system__canvas" aria-hidden="true"></canvas>
+                <img class="system__shark" src="icons/brand-logo.png" alt="" hidden />
+                <button type="button" class="planet planet--mercury" data-planet="mercury" aria-controls="project-card" aria-haspopup="dialog"><span class="planet__ping"></span><span class="planet__lock"></span><span class="planet__label"><b data-i18n="projects.bizCard.title">Digital business card</b><small data-i18n="projects.open">Click to open</small></span></button>
+                <button type="button" class="planet planet--venus" data-planet="venus" aria-controls="project-hell" aria-haspopup="dialog"><span class="planet__ping"></span><span class="planet__lock"></span><span class="planet__label"><b>Virtual Hell</b><small data-i18n="projects.open">Click to open</small></span></button>
+                <button type="button" class="planet planet--earth" data-planet="earth" aria-controls="project-wallpaper" aria-haspopup="dialog"><span class="planet__ping"></span><span class="planet__lock"></span><span class="planet__label"><b data-i18n="projects.wallpaper.title">Wallpaper</b><small data-i18n="projects.open">Click to open</small></span></button>
+                <button type="button" class="planet planet--mars planet--example" data-planet="mars" aria-controls="project-rover" aria-haspopup="dialog"><span class="planet__ping"></span><span class="planet__lock"></span><span class="planet__label"><b data-i18n="projects.rover.title">Rover</b><small data-i18n="projects.open">Click to open</small></span></button>
+                <button type="button" class="planet planet--jupiter" data-planet="jupiter" aria-controls="project-screensaver" aria-haspopup="dialog"><span class="planet__ping"></span><span class="planet__lock"></span><span class="planet__label"><b data-i18n="projects.screensaver.title">Screensaver</b><small data-i18n="projects.open">Click to open</small></span></button>
+                <button type="button" class="planet planet--saturn" data-planet="saturn" aria-controls="project-spinner" aria-haspopup="dialog"><span class="planet__ping"></span><span class="planet__lock"></span><span class="planet__label"><b data-i18n="projects.logoSpinner.title">3D logo spinner</b><small data-i18n="projects.open">Click to open</small></span></button>
+                <button type="button" class="planet planet--uranus planet--example" data-planet="uranus" aria-controls="project-folders" aria-haspopup="dialog"><span class="planet__ping"></span><span class="planet__lock"></span><span class="planet__label"><b data-i18n="projects.folders.title">Folder cleaner</b><small data-i18n="projects.open">Click to open</small></span></button>
+                <button type="button" class="planet planet--neptune planet--example" data-planet="neptune" aria-controls="project-overlay" aria-haspopup="dialog"><span class="planet__ping"></span><span class="planet__lock"></span><span class="planet__label"><b data-i18n="projects.overlay.title">Stream overlay</b><small data-i18n="projects.open">Click to open</small></span></button>
+            </div>
+
+            <div class="projects-list">
+            <article class="project" id="project-card">
+                <div class="project__demo">
+                    <div class="mini-card" aria-hidden="true">
+                        <img src="icons/brand-logo.png" alt="" loading="lazy" />
+                        <span>Andrzej Kamiński<small>rekin123p</small></span>
+                    </div>
+                </div>
+                <div class="project__body">
+                    <h3 data-i18n="projects.bizCard.title">Digital business card</h3>
+                    <p data-i18n="projects.bizCard.desc">An animated card, drawn on canvas and built into this site. Open it, watch it assemble itself, then download it as a PNG.</p>
+                    <p class="project__credit" data-i18n="projects.bizCard.credit">I designed and built all of it: the assembly animation, the canvas renderer and the PNG export.</p>
+                    <ul class="tag-row">
+                        <li class="tag">Canvas API</li>
+                        <li class="tag">Vanilla JS</li>
+                    </ul>
+                    <div class="project__links">
+                        <button type="button" data-open-card data-i18n="projects.bizCard.cta">Show card</button>
+                        <a href="#pricing-bizcard" class="is-quiet" data-i18n="projects.pricingCta">See pricing</a>
+                    </div>
+                </div>
+            </article>
+            <article class="project project--hell" id="project-hell">
+                <div class="project__body">
+                    <p class="project__status" data-i18n="projects.virtualHell.tagStatus">In development</p>
+                    <h3>Virtual Hell</h3>
+                    <p data-i18n="projects.virtualHell.desc">A first-person action game I'm making with my friend Krzychu, as part of Virtual Hell Studios.</p>
+                    <p class="project__credit" data-i18n="projects.virtualHell.credit">Made together with <a href="https://trocheowojtku.rf.gd/" target="_blank" rel="noopener">Krzychu</a>. The studio is on GitHub: <a href="https://github.com/Virtual-Hell-Studios" target="_blank" rel="noopener">Virtual Hell Studios</a>.</p>
+                    <ul class="tag-row">
+                        <li class="tag" data-i18n="projects.virtualHell.tagGame">Game</li>
+                        <li class="tag">Unity</li>
+                        <li class="tag">C#</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="project" id="project-wallpaper">
+                <div class="project__demo">
+                    <div class="screen screen--phone" data-bounce aria-hidden="true"><span class="screen__clock">--:--</span></div>
+                </div>
+                <div class="project__body">
+                    <h3 data-i18n="projects.wallpaper.title">Wallpaper</h3>
+                    <p data-i18n="projects.wallpaper.desc">I make custom Android live wallpapers that you install and that actually move. Time Edition is a free, complete example. A digital clock (native Kotlin, Canvas 2D) bounces around the screen like the DVD logo, with my signature hidden in the corners. Also open source.</p>
+                    <p class="project__credit" data-i18n="projects.wallpaper.credit">I built all of it, including the native Android wallpaper service and the settings screen. The preview here is a simplified browser version.</p>
+                    <ul class="tag-row">
+                        <li class="tag">Kotlin</li>
+                        <li class="tag">Android</li>
+                        <li class="tag">Canvas 2D</li>
+                        <li class="tag" data-i18n="projects.wallpaper.tagOpenSource">Open source</li>
+                    </ul>
+                    <div class="project__links">
+                        <a href="https://github.com/rek123p/Wallpaper-Time-Edition---stock" target="_blank" rel="noopener" data-i18n="projects.wallpaper.cta">Get it free</a>
+                        <a href="#pricing-wallpaper" class="is-quiet" data-i18n="projects.pricingCta">See pricing</a>
+                    </div>
+                </div>
+            </article>
+            <!-- EXAMPLE: swap the title, text and tags for a real project, then drop project--example here and planet--example on the button above -->
+            <article class="project project--example" id="project-rover">
+                <div class="project__demo project__demo--planet"><img src="data/images/planets/mars.webp" alt="" loading="lazy" /></div>
+                <div class="project__body">
+                    <p class="project__status" data-i18n="projects.exampleStatus">Example</p>
+                    <h3 data-i18n="projects.rover.title">Rover</h3>
+                    <p data-i18n="projects.rover.desc">A small Unity game: drive a rover, collect samples, get back before the battery dies.</p>
+                    <p class="project__credit" data-i18n="projects.exampleNote">Not a real project yet. This planet is waiting for one.</p>
+                    <ul class="tag-row">
+                        <li class="tag">Unity</li>
+                        <li class="tag">C#</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="project" id="project-screensaver">
+                <div class="project__demo">
+                    <div class="screen screen--monitor" data-bounce aria-hidden="true"><span class="screen__clock">--:--</span></div>
+                </div>
+                <div class="project__body">
+                    <h3 data-i18n="projects.screensaver.title">Screensaver</h3>
+                    <p data-i18n="projects.screensaver.desc">I make custom Windows screensavers: .scr files you install, with live 3D instead of a video loop. Time Edition is a free, complete example. A 3D clock (Three.js) bounces around the screen like the DVD logo, with my signature hidden in the corners. It's open source, so you can see how it's built.</p>
+                    <p class="project__credit" data-i18n="projects.screensaver.credit">I built all of it, including the WinForms/WebView2 shell and the Three.js clock. The preview here is a simplified browser version.</p>
+                    <ul class="tag-row">
+                        <li class="tag">C#</li>
+                        <li class="tag">WinForms</li>
+                        <li class="tag">WebView2</li>
+                        <li class="tag">Three.js</li>
+                        <li class="tag" data-i18n="projects.screensaver.tagOpenSource">Open source</li>
+                    </ul>
+                    <div class="project__links">
+                        <a href="https://github.com/rek123p/Screensaver-Time-edition---stock" target="_blank" rel="noopener" data-i18n="projects.screensaver.cta">Get it free</a>
+                        <a href="#pricing-screensaver" class="is-quiet" data-i18n="projects.pricingCta">See pricing</a>
+                    </div>
+                </div>
+            </article>
+            <article class="project" id="project-spinner">
+                <div class="project__demo project__demo--turn">
+                    <div class="shark-turn" aria-hidden="true"></div>
+                </div>
+                <div class="project__body">
+                    <h3 data-i18n="projects.logoSpinner.title">3D logo spinner</h3>
+                    <p data-i18n="projects.logoSpinner.desc">Turns any flat logo into a rotating 3D solid. There's no video or GIF involved: the shape is extruded and rendered live in Three.js. The shark at the top of this page is made this way.</p>
+                    <p class="project__credit" data-i18n="projects.logoSpinner.credit">I built all of it, from vectorizing the logo to extruding it in Three.js.</p>
+                    <ul class="tag-row">
+                        <li class="tag">Three.js</li>
+                        <li class="tag">WebGL</li>
+                    </ul>
+                    <div class="project__links">
+                        <a href="#hero" data-i18n="projects.logoSpinner.cta">See it spin</a>
+                        <a href="#pricing-logo" class="is-quiet" data-i18n="projects.pricingCta">See pricing</a>
+                    </div>
+                </div>
+            </article>
+            <!-- EXAMPLE: swap the title, text and tags for a real project, then drop project--example here and planet--example on the button above -->
+            <article class="project project--example" id="project-folders">
+                <div class="project__demo project__demo--planet"><img src="data/images/planets/uranus.webp" alt="" loading="lazy" /></div>
+                <div class="project__body">
+                    <p class="project__status" data-i18n="projects.exampleStatus">Example</p>
+                    <h3 data-i18n="projects.folders.title">Folder cleaner</h3>
+                    <p data-i18n="projects.folders.desc">A Windows tool that sorts downloads into folders by file type.</p>
+                    <p class="project__credit" data-i18n="projects.exampleNote">Not a real project yet. This planet is waiting for one.</p>
+                    <ul class="tag-row">
+                        <li class="tag">C#</li>
+                        <li class="tag">WinForms</li>
+                    </ul>
+                </div>
+            </article>
+            <!-- EXAMPLE: swap the title, text and tags for a real project, then drop project--example here and planet--example on the button above -->
+            <article class="project project--example" id="project-overlay">
+                <div class="project__demo project__demo--planet"><img src="data/images/planets/neptune.webp" alt="" loading="lazy" /></div>
+                <div class="project__body">
+                    <p class="project__status" data-i18n="projects.exampleStatus">Example</p>
+                    <h3 data-i18n="projects.overlay.title">Stream overlay</h3>
+                    <p data-i18n="projects.overlay.desc">A Twitch overlay with a clock, chat and alerts.</p>
+                    <p class="project__credit" data-i18n="projects.exampleNote">Not a real project yet. This planet is waiting for one.</p>
+                    <ul class="tag-row">
+                        <li class="tag">JavaScript</li>
+                        <li class="tag">Canvas 2D</li>
+                    </ul>
+                </div>
+            </article>
+            </div>
+
+            <!-- solar.js moves the projects above into this card. The card flies out of the clicked planet. -->
+            <dialog class="pcard-layer" id="planetCard">
+                <svg class="pcard-beam" aria-hidden="true">
+                    <defs><linearGradient id="beamFill" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="currentColor" stop-opacity="0.75" /><stop offset="1" stop-color="currentColor" stop-opacity="0.06" /></linearGradient></defs>
+                    <path fill="url(#beamFill)" />
+                </svg>
+                <div class="pcard-fx" aria-hidden="true"></div>
+                <div class="pcard">
+                    <div class="pcard__scroll"></div>
+                    <button type="button" class="pcard__close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg><span class="visually-hidden" data-i18n="projects.close">Close</span></button>
+                    <div class="pcard__cover" aria-hidden="true"></div>
+                </div>
+            </dialog>
+        </div>
+    </section>
+
+    <section id="pricing" class="tone-land">
+        <img class="bg-planet bg-planet--jupiter" src="data/images/planets/jupiter.webp" alt="" loading="lazy" aria-hidden="true" />
+        <img class="bg-planet bg-planet--uranus" src="data/images/planets/uranus.webp" alt="" loading="lazy" aria-hidden="true" />
+        <h2 data-i18n="pricing.heading">Pricing</h2>
+
+        <div class="pricing-head">
+            <div>
+                <p class="lede" data-i18n="pricing.lede">Ballpark ranges for custom work. Pick a currency to convert them.</p>
+                <p class="pricing-motto" data-i18n="pricing.motto">I'd rather work for people than for profit.</p>
+            </div>
+
+            <div class="currency-switch">
+                <button id="currencyToggle" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span data-i18n="pricing.currencyLabel">Currency:</span>
+                    <span id="currencyCurrent">PLN</span>
+                    <svg class="currency-switch__caret" viewBox="0 0 12 8" aria-hidden="true">
+                        <path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <div id="currencyMenu" class="currency-switch__menu" hidden>
+                    <input id="currencySearch" type="text" class="currency-switch__search" autocomplete="off" />
+                    <ul id="currencyList" class="currency-switch__list" role="listbox"></ul>
+                    <p id="currencySearchEmpty" class="currency-switch__empty" hidden data-i18n="pricing.currencySearchEmpty">No currencies match.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="rows">
+            <article class="row price-row" id="pricing-logo">
+                <h3 data-i18n="pricing.logo.title">Animated logo</h3>
+                <p data-i18n="pricing.logo.desc">A short custom animation of your logo: a spin, a reveal, a loop, whatever fits.</p>
+                <p class="pricing-card__range" data-price-min="200" data-price-max="600"><span class="price-min">200</span>–<span class="price-max">600</span> <span class="price-currency">zł</span></p>
+            </article>
+
+            <article class="row price-row" id="pricing-screensaver">
                 <h3 data-i18n="pricing.screensaver.title">Screensaver</h3>
-                <p class="pricing-card__range" data-price-min="250" data-price-max="800">
-                    <span class="price-min">250</span>-<span class="price-max">800</span> <span class="price-currency">zł</span>
-                </p>
                 <p data-i18n="pricing.screensaver.desc">Custom desktop screensaver with a live clock and date.</p>
+                <p class="pricing-card__range" data-price-min="250" data-price-max="800"><span class="price-min">250</span>–<span class="price-max">800</span> <span class="price-currency">zł</span></p>
             </article>
 
-            <article class="pricing-card" id="pricing-wallpaper">
+            <article class="row price-row" id="pricing-wallpaper">
                 <h3 data-i18n="pricing.wallpaper.title">Wallpaper</h3>
-                <p class="pricing-card__range" data-price-min="150" data-price-max="450">
-                    <span class="price-min">150</span>-<span class="price-max">450</span> <span class="price-currency">zł</span>
-                </p>
-                <p data-i18n="pricing.wallpaper.desc">Custom wallpaper for phone or desktop — static, or animated/live with a clock and date.</p>
-                <ul class="tag-row">
-                    <li class="tag" data-i18n="pricing.wallpaper.tagPhone">Phone</li>
-                    <li class="tag" data-i18n="pricing.wallpaper.tagDesktop">Desktop</li>
-                    <li class="tag" data-i18n="pricing.wallpaper.tagStatic">Static</li>
-                    <li class="tag" data-i18n="pricing.wallpaper.tagAnimated">Animated</li>
-                </ul>
+                <p data-i18n="pricing.wallpaper.desc">For phone or desktop. Static, or animated with a live clock and date.</p>
+                <p class="pricing-card__range" data-price-min="150" data-price-max="450"><span class="price-min">150</span>–<span class="price-max">450</span> <span class="price-currency">zł</span></p>
             </article>
 
-            <article class="pricing-card" id="pricing-bizcard">
-                <h3 data-i18n="pricing.bizCard.title">Digital Business Card</h3>
-                <p class="pricing-card__range" data-price-min="300" data-price-max="800">
-                    <span class="price-min">300</span>-<span class="price-max">800</span> <span class="price-currency">zł</span>
-                </p>
-                <p data-i18n="pricing.bizCard.desc">The same animated card as the one in Projects — built into your own site, or as a standalone page if you'd rather.</p>
+            <article class="row price-row" id="pricing-bizcard">
+                <h3 data-i18n="pricing.bizCard.title">Digital business card</h3>
+                <p data-i18n="pricing.bizCard.desc">The animated card from Projects, built into your site or as a standalone page.</p>
+                <p class="pricing-card__range" data-price-min="300" data-price-max="800"><span class="price-min">300</span>–<span class="price-max">800</span> <span class="price-currency">zł</span></p>
             </article>
         </div>
 
@@ -288,82 +386,65 @@
             <span id="pricingUpdated">—</span>
         </p>
 
-        <div class="pricing-tier pricing-tier--advanced">
-            <h3 class="pricing-tier__heading" data-i18n="pricing.advanced.heading">Advanced: Full Custom Websites</h3>
-            <p class="pricing-tier__lede" data-i18n="pricing.advanced.lede">For companies and individual clients who want something more built-out — fully custom, built from scratch, on the scale of this portfolio itself.</p>
-
-            <div class="pricing-grid">
-                <article class="pricing-card">
-                    <h3 data-i18n="pricing.webpage.title">Full Website Build</h3>
-                    <p class="pricing-card__range" data-price-min="3000" data-price-max="12000">
-                        <span class="price-min">3000</span>-<span class="price-max">12000</span> <span class="price-currency">zł</span>
-                    </p>
-                    <p data-i18n="pricing.webpage.desc">A fully custom website built from the ground up — design, structure and features tailored to the project, whether it's for a company or a personal site.</p>
-                    <ul class="pricing-extras">
-                        <li data-i18n="pricing.webpage.rights">Full copyright buyout: priced individually (rough reference point: about +30% on top of the base quote, not a fixed rule).</li>
-                        <li data-i18n="pricing.webpage.maintenance">Ongoing maintenance: negotiated individually with each client.</li>
-                        <li data-i18n="pricing.webpage.deposit">Deposit: 40% upfront to start, the remaining 60% on delivery. Non-refundable if the client cancels after work has started.</li>
-                    </ul>
-                </article>
+        <article class="site-offer">
+            <div class="site-offer__main">
+                <h3 data-i18n="pricing.webpage.title">Full website</h3>
+                <p class="pricing-card__range" data-price-min="3000" data-price-max="12000"><span class="price-min">3,000</span>–<span class="price-max">12,000</span> <span class="price-currency">zł</span></p>
+                <p data-i18n="pricing.advanced.lede">For companies and individual clients who want something bigger, on the scale of this portfolio. Built from scratch.</p>
+                <p data-i18n="pricing.webpage.desc">Design, structure and features are made to fit the project, whether it's a company or a personal site.</p>
             </div>
+            <dl class="site-offer__terms">
+                <div><dt data-i18n="pricing.webpage.depositLabel">Deposit</dt><dd data-i18n="pricing.webpage.deposit">40% upfront to start, the remaining 60% on delivery. Non-refundable if the client cancels after work has started.</dd></div>
+                <div><dt data-i18n="pricing.webpage.rightsLabel">Full copyright buyout</dt><dd data-i18n="pricing.webpage.rights">Priced individually. As a rough reference, about +30% on top of the base quote, but that's not a fixed rule.</dd></div>
+                <div><dt data-i18n="pricing.webpage.maintenanceLabel">Maintenance</dt><dd data-i18n="pricing.webpage.maintenance">Agreed individually with each client.</dd></div>
+            </dl>
+        </article>
 
-            <div class="pricing-examples">
-                <h4 class="pricing-examples__heading" data-i18n="pricing.examples.heading">See a live example for each tier</h4>
-
-                <ul class="pricing-examples__list">
-                    <li class="pricing-examples__item">
-                        <div class="pricing-examples__top">
-                            <span class="pricing-examples__name">Starter</span>
-                            <p class="pricing-card__range" data-price-min="3000" data-price-max="4500">
-                                <span class="price-min">3000</span>-<span class="price-max">4500</span> <span class="price-currency">zł</span>
-                            </p>
-                        </div>
-                        <p class="pricing-examples__desc" data-i18n="pricing.examples.starter.desc">A single page covering the essentials — intro, services, and a way to get in touch.</p>
-                        <a class="pricing-examples__link" href="https://rekin123p.yo.onl/offers/starter" target="_blank" rel="noopener" data-i18n="pricing.examples.viewLink">View example →</a>
-                    </li>
-
-                    <li class="pricing-examples__item">
-                        <div class="pricing-examples__top">
-                            <span class="pricing-examples__name">Growth</span>
-                            <p class="pricing-card__range" data-price-min="4500" data-price-max="7500">
-                                <span class="price-min">4500</span>-<span class="price-max">7500</span> <span class="price-currency">zł</span>
-                            </p>
-                        </div>
-                        <p class="pricing-examples__desc" data-i18n="pricing.examples.growth.desc">A richer single page — a photo gallery, client testimonials, and a working contact form.</p>
-                        <a class="pricing-examples__link" href="https://rekin123p.yo.onl/offers/growth" target="_blank" rel="noopener" data-i18n="pricing.examples.viewLink">View example →</a>
-                    </li>
-
-                    <li class="pricing-examples__item">
-                        <div class="pricing-examples__top">
-                            <span class="pricing-examples__name">Professional</span>
-                            <p class="pricing-card__range" data-price-min="7500" data-price-max="10500">
-                                <span class="price-min">7500</span>-<span class="price-max">10500</span> <span class="price-currency">zł</span>
-                            </p>
-                        </div>
-                        <p class="pricing-examples__desc" data-i18n="pricing.examples.professional.desc">A multi-page business site — About, Services, FAQ, and a dedicated Contact page.</p>
-                        <a class="pricing-examples__link" href="https://rekin123p.yo.onl/offers/professional" target="_blank" rel="noopener" data-i18n="pricing.examples.viewLink">View example →</a>
-                    </li>
-
-                    <li class="pricing-examples__item">
-                        <div class="pricing-examples__top">
-                            <span class="pricing-examples__name">Signature</span>
-                            <p class="pricing-card__range" data-price-min="10500" data-price-max="12000">
-                                <span class="price-min">10500</span>-<span class="price-max">12000</span> <span class="price-currency">zł</span>
-                            </p>
-                        </div>
-                        <p class="pricing-examples__desc" data-i18n="pricing.examples.signature.desc">A fuller multi-page site with its own blog and a couple of custom interactive touches.</p>
-                        <a class="pricing-examples__link" href="https://rekin123p.yo.onl/offers/signature" target="_blank" rel="noopener" data-i18n="pricing.examples.viewLink">View example →</a>
-                    </li>
-                </ul>
+        <div class="pricing-examples">
+            <h3 data-i18n="pricing.examples.heading">A live example for each tier</h3>
+            <div class="rows">
+                <article class="row price-row">
+                    <h4>Starter</h4>
+                    <div>
+                        <p data-i18n="pricing.examples.starter.desc">One page with the essentials: intro, services and a way to get in touch.</p>
+                        <a href="https://rekin123p.yo.onl/offers/starter" target="_blank" rel="noopener" data-i18n="pricing.examples.viewLink">View example</a>
+                    </div>
+                    <p class="pricing-card__range" data-price-min="3000" data-price-max="4500"><span class="price-min">3,000</span>–<span class="price-max">4,500</span> <span class="price-currency">zł</span></p>
+                </article>
+                <article class="row price-row">
+                    <h4>Growth</h4>
+                    <div>
+                        <p data-i18n="pricing.examples.growth.desc">A richer single page with a photo gallery, client testimonials and a working contact form.</p>
+                        <a href="https://rekin123p.yo.onl/offers/growth" target="_blank" rel="noopener" data-i18n="pricing.examples.viewLink">View example</a>
+                    </div>
+                    <p class="pricing-card__range" data-price-min="4500" data-price-max="7500"><span class="price-min">4,500</span>–<span class="price-max">7,500</span> <span class="price-currency">zł</span></p>
+                </article>
+                <article class="row price-row">
+                    <h4>Professional</h4>
+                    <div>
+                        <p data-i18n="pricing.examples.professional.desc">A multi-page business site with About, Services, FAQ and a separate Contact page.</p>
+                        <a href="https://rekin123p.yo.onl/offers/professional" target="_blank" rel="noopener" data-i18n="pricing.examples.viewLink">View example</a>
+                    </div>
+                    <p class="pricing-card__range" data-price-min="7500" data-price-max="10500"><span class="price-min">7,500</span>–<span class="price-max">10,500</span> <span class="price-currency">zł</span></p>
+                </article>
+                <article class="row price-row">
+                    <h4>Signature</h4>
+                    <div>
+                        <p data-i18n="pricing.examples.signature.desc">A fuller multi-page site with its own blog and a couple of custom interactive touches.</p>
+                        <a href="https://rekin123p.yo.onl/offers/signature" target="_blank" rel="noopener" data-i18n="pricing.examples.viewLink">View example</a>
+                    </div>
+                    <p class="pricing-card__range" data-price-min="10500" data-price-max="12000"><span class="price-min">10,500</span>–<span class="price-max">12,000</span> <span class="price-currency">zł</span></p>
+                </article>
             </div>
         </div>
 
-        <p class="pricing-disclaimer" data-i18n="pricing.disclaimer">These prices are a starting point, not a fixed price list. If you have an idea beyond the standard scope — a bigger animation, a unique concept, something entirely different from what's shown above — reach out. I can do a lot more than what's shown here, for a price that matches the scope of work.</p>
+        <p class="pricing-disclaimer" data-i18n="pricing.disclaimer">These prices are a starting point, not a fixed list. If you have a bigger animation in mind, or something completely different, write to me. I can do a lot more than what's shown here, and the price will match the amount of work.</p>
     </section>
 
-    <section id="contact">
+    <section id="contact" class="tone-earth">
+        <img class="bg-planet bg-planet--neptune" src="data/images/planets/neptune.webp" alt="" loading="lazy" aria-hidden="true" />
         <h2 data-i18n="contact.heading">Contact</h2>
-        <p data-i18n="contact.lede">Easiest way to reach me is by email or Discord.</p>
+        <p class="lede" data-i18n="contact.lede">Email or Discord is the easiest way to reach me.</p>
 
         <div class="contact-grid">
             <div class="contact-item">
@@ -375,7 +456,7 @@
             </div>
             <div class="contact-item">
                 <h3>Discord</h3>
-                <span><a href="https://discord.com/users/767630233926762526" target="_blank" rel="noopener">rek123p ([-Bravo-])</a></span>
+                <a href="https://discord.com/users/767630233926762526" target="_blank" rel="noopener">rek123p ([-Bravo-])</a>
                 <button class="copy-btn" type="button" data-copy="rek123p">
                     <span data-i18n="common.copy">Copy</span>
                 </button>
@@ -383,13 +464,16 @@
         </div>
 
         <div class="contact-bottom">
-            <ul class="social-list">
-                <li><a href="https://github.com/rek123p" target="_blank" rel="noopener">GitHub — rek123p</a></li>
-                <li><a href="https://steamcommunity.com/profiles/76561199148926524/" target="_blank" rel="noopener">Steam — rekin123p</a></li>
-                <li><a href="https://twitch.tv/rekin123p" target="_blank" rel="noopener">Twitch — rekin123p</a></li>
-                <li><a href="https://youtube.com/@rekin123p" target="_blank" rel="noopener">YouTube — rekin123p</a></li>
-                <li><a href="https://reddit.com/user/rekin123p" target="_blank" rel="noopener">Reddit — rekin123p</a></li>
-            </ul>
+            <div>
+                <ul class="social-list">
+                    <li><a href="https://github.com/rek123p" target="_blank" rel="noopener"><b>GitHub</b> rek123p</a></li>
+                    <li><a href="https://steamcommunity.com/profiles/76561199148926524/" target="_blank" rel="noopener"><b>Steam</b> rekin123p</a></li>
+                    <li><a href="https://twitch.tv/rekin123p" target="_blank" rel="noopener"><b>Twitch</b> rekin123p</a></li>
+                    <li><a href="https://youtube.com/@rekin123p" target="_blank" rel="noopener"><b>YouTube</b> rekin123p</a></li>
+                    <li><a href="https://reddit.com/user/rekin123p" target="_blank" rel="noopener"><b>Reddit</b> rekin123p</a></li>
+                </ul>
+                <button type="button" class="btn btn-ghost" data-open-card data-i18n="contact.showCard">Show card</button>
+            </div>
 
             <div class="contact-hours" id="contactHours"
                 data-hours-mon="9-21" data-hours-tue="9-21" data-hours-wed="9-21"
@@ -399,13 +483,11 @@
                 <ul class="contact-hours__list" id="contactHoursList"></ul>
             </div>
         </div>
-
-        <button type="button" class="btn btn-ghost business-card-trigger" id="showCardBtn" data-i18n="contact.showCard">Show business card</button>
     </section>
 
 </main>
 
-<div class="card-modal" id="cardModal" hidden>
+<div class="card-modal" id="cardModal" role="dialog" aria-modal="true" aria-label="Andrzej Kamiński, rekin123p" hidden>
     <div class="card-modal__backdrop" data-card-close></div>
     <div class="card-modal__panel">
         <button type="button" class="card-modal__close" data-card-close aria-label="Close">&times;</button>
@@ -423,9 +505,9 @@
                 <span>Discord: rek123p</span>
             </div>
             <ul class="biz-card__piece biz-card__tags">
-                <li data-i18n="card.tag.ai">AI-assisted dev</li>
-                <li data-i18n="card.tag.tools">Tools &amp; apps</li>
-                <li data-i18n="card.tag.design">Design &amp; motion</li>
+                <li data-i18n="card.tag.ai">Coding with AI</li>
+                <li data-i18n="card.tag.tools">Tools and apps</li>
+                <li data-i18n="card.tag.design">Design and motion</li>
                 <li data-i18n="card.tag.games">Games</li>
             </ul>
         </div>
@@ -441,13 +523,10 @@
             <span data-i18n="footer.rights">All rights reserved.</span>
         </p>
         <p>
-            <span class="footer-version">v—</span>
-            ·
+            <span class="footer-version"></span>
             <a href="changelog.html?project=site" data-i18n="footer.siteChangelog">Release notes</a>
-            ·
             <a href="credits.html" data-i18n="footer.credits">Credits</a>
-            ·
-            <a href="#contact" data-i18n="footer.reportBug">Found a bug? Report</a>
+            <a href="#contact" data-i18n="footer.reportBug">Report a bug</a>
         </p>
     </div>
 </footer>
@@ -456,5 +535,6 @@
 <script type="module" src="js/cosmic-webgl.js"></script>
 <script src="js/shark-logo-shapes.js"></script>
 <script type="module" src="js/shark-logo.js"></script>
+<script type="module" src="js/solar.js"></script>
 </body>
 </html>

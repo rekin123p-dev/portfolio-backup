@@ -6,23 +6,19 @@
     <title>You Found It - Andrzej Kamiński</title>
 
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#0b0a1e" />
+    <meta name="theme-color" content="#080b16" />
 
     <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="icons/favicon-64.png" sizes="64x64" type="image/png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <link rel="stylesheet" href="css/style.css" />
 </head>
 <body data-lang="en">
 
 <div class="cosmic-bg" aria-hidden="true">
-    <div class="cosmic-nebula"></div>
-    <div class="cosmic-vignette"></div>
     <canvas class="cosmic-stars cosmic-stars--far"></canvas>
     <canvas class="cosmic-stars cosmic-stars-twinkle--far"></canvas>
     <canvas class="cosmic-stars cosmic-stars--mid"></canvas>
@@ -43,7 +39,7 @@
         </ul>
         <div class="lang-switch">
             <button id="langToggle" type="button" aria-haspopup="listbox" aria-expanded="false">
-                <span data-i18n="nav.langLabel">Language:</span>
+                <span class="visually-hidden" data-i18n="nav.langLabel">Language:</span>
                 <span id="langCurrent">EN</span>
                 <svg class="lang-switch__caret" viewBox="0 0 12 8" aria-hidden="true">
                     <path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -56,12 +52,11 @@
 
 <main>
     <section id="secret">
-        <a href="index.html" class="back-link" data-i18n="secret.backLink">← Back to portfolio</a>
+        <a href="index.html" class="back-link" data-i18n="secret.backLink">Back to portfolio</a>
 
-        <span class="section-tag" data-i18n="secret.tag">Secret</span>
         <h1 data-i18n="secret.heading">You found this place</h1>
-        <p class="lede" data-i18n="secret.message">Congratulations — you got somewhere no one else managed to. Thanks for checking the site this thoroughly.</p>
-        <p data-i18n="secret.signature">— Andrzej</p>
+        <p class="lede" data-i18n="secret.message">Congratulations, you got somewhere no one else managed to. Thanks for checking the site this thoroughly.</p>
+        <p data-i18n="secret.signature">Andrzej</p>
     </section>
 </main>
 
@@ -72,10 +67,8 @@
             <span data-i18n="footer.rights">All rights reserved.</span>
         </p>
         <p>
-            <span class="footer-version">v—</span>
-            ·
+            <span class="footer-version"></span>
             <a href="changelog.html?project=site" data-i18n="footer.siteChangelog">Release notes</a>
-            ·
             <a href="credits.html" data-i18n="footer.credits">Credits</a>
         </p>
     </div>
